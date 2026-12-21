@@ -1,0 +1,6 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((color: (primary: mat.$azure-palette), typography: Roboto));
+  --brand: #4f46e5;
+}

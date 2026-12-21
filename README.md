@@ -1,0 +1,144 @@
+# declaudify
+
+Not every site built with an AI agent should look like one.
+
+AI coding agents fall back on the same look: a cream or purple gradient page, emoji as icons, three feature cards, glass blur and words like "seamless". declaudify gives Claude Code, Codex and Mistral Vibe something better to follow:
+
+1. **Your project's own design system:** its component library, theme, colors and fonts, found automatically.
+2. **Your default style**, used when a project has none: Angular Material 3, the ngnomads.dev look, or Tailwind.
+3. **Real-world UX patterns** for the type of product: admin app, marketing site, shop, docs, forms or content.
+
+Then `declaudify check` finds what slipped through.
+
+## Quick start
+
+In an Angular project:
+
+```sh
+npx @ng-nomads/declaudify init
+```
+
+For all your projects at once, set your own default:
+
+```sh
+npx @ng-nomads/declaudify init --global --style material3
+```
+
+That is all. The agent now reads the rules before it builds UI.
+
+## What init writes
+
+| File | What it is |
+| --- | --- |
+| `.claude/skills/declaudify/` | The skill, for Claude Code. |
+| `.agents/skills/declaudify/` | The same skill, for Codex and Mistral Vibe. |
+| `references/project.md` (in each skill copy) | What declaudify found: component library, theme, tokens, fonts, style and preset. |
+| A block in `CLAUDE.md` and `AGENTS.md` | Six short lines that tell the agent to use the skill. |
+
+The block sits between `<!-- declaudify:start -->` and `<!-- declaudify:end -->`. declaudify changes only that block. It writes no dates or branch names, so a second run changes nothing unless your project changed.
+
+Choose the agents with `--agents claude,codex,vibe`. A later run with fewer agents removes the files of the others.
+
+### Global install
+
+`--global` writes to your home folder instead of a project:
+
+| Agent | Rules block | Skill |
+| --- | --- | --- |
+| Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/skills/declaudify/` |
+| Codex | `~/.codex/AGENTS.md` (or `$CODEX_HOME`) | `~/.codex/skills/declaudify/` |
+| Mistral Vibe | `~/.vibe/AGENTS.md` (or `$VIBE_HOME`) | `~/.agents/skills/declaudify/` |
+
+A project with its own design system always wins over your global default.
+
+## Styles
+
+| Style | Use it for |
+| --- | --- |
+| `material3` (default) | Angular Material 3 components and its theme, with one brand palette. |
+| `ngnomads` | The look of ngnomads.dev: neutral surfaces, one blue accent, thin borders, light and dark. |
+| `tailwind` | Tailwind CSS with neutral grays and one brand color, never the default indigo. |
+
+A new project with no code uses the style as it is. The agent does not build a component library or tokens first.
+
+## Presets
+
+`--preset` adds UX patterns for the type of product. Default: `saas-app`.
+
+`saas-app`, `marketing`, `shop`, `docs`, `forms`, `content`. Run `declaudify list` to see them.
+
+## Check
+
+```sh
+npx @ng-nomads/declaudify check            # src by default
+npx @ng-nomads/declaudify check --strict   # exit code 1 on a warning, for CI
+```
+
+```
+src/app/home.html:12  emoji-icons          Emoji used as an icon. Use an icon from the icon set of the project.
+src/app/home.html:30  hand-rolled-control  Native <button>. Use Angular Material mat-button.
+```
+
+| Rule | Finds |
+| --- | --- |
+| `gradient-text` | Text with a gradient fill. |
+| `purple-gradient` | Purple, indigo, violet or pink gradients. |
+| `default-indigo` | The framework default indigo used as a brand color. |
+| `claude-palette` | Cream backgrounds and terracotta accents. |
+| `emoji-icons` | Emoji as icons, in buttons or headings. |
+| `glass-blur` | Backdrop blur and big blurred color blobs. |
+| `hover-lift` | Cards that move up or grow on hover. |
+| `card-overuse` | Many rounded cards with shadows in one file. |
+| `border-left-accent` | Thick colored left borders as decoration. |
+| `fade-in-up` | Content that fades and slides in on scroll. |
+| `buzzwords` | Seamless, supercharge, unlock, elevate and similar. |
+| `placeholder-people` | John Doe, lorem ipsum, fake stats. |
+| `default-font` | One default font and no font of your own. |
+| `hand-rolled-control` | Native button, input or select when you have a component library. |
+
+The check knows your project. It does not report colors that your style files define as tokens. It reports `hand-rolled-control` only when you have a component library, and never reports Roboto in an Angular Material app.
+
+To skip a line, put `declaudify-ignore-next-line` on the line before it. To skip a file, put `declaudify-ignore-file` in it. For project settings, add `declaudify.json`:
+
+```json
+{ "ignore": ["hover-lift"], "paths": ["src", "projects"] }
+```
+
+## Use it without the files
+
+`declaudify prompt` prints the rules as plain text. Give them to an agent or an API:
+
+```sh
+npx @ng-nomads/declaudify prompt > ui-rules.md
+claude --append-system-prompt-file ui-rules.md
+```
+
+## Remove
+
+```sh
+npx @ng-nomads/declaudify remove            # this project
+npx @ng-nomads/declaudify remove --global   # your home folder
+```
+
+It removes the skill copies and the blocks. It deletes `CLAUDE.md` or `AGENTS.md` only when nothing else is left in it.
+
+## Options
+
+| Option | Commands | Meaning |
+| --- | --- | --- |
+| `--dir <dir>` | all | The project folder. Default: the current folder. |
+| `--style <name>` | `init` | `material3`, `ngnomads` or `tailwind`. Default: the installed one, else `material3`. |
+| `--preset <name>` | `init` | The product type. Default: the installed one, else `saas-app`. |
+| `--agents <list>` | `init` | `claude`, `codex`, `vibe`. Default: all. |
+| `--global` | `init`, `remove` | Your home folder, for all projects. |
+| `--strict` | `check` | Exit code 1 on a warning. |
+| `--ignore <rules>` | `check` | Rule ids to skip. |
+| `--json` | `check` | Print JSON. |
+
+## Requirements
+
+Node 20 or later. No runtime dependencies.
+
+## License
+
+MIT

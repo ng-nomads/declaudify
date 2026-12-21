@@ -1,0 +1,1 @@
+{ "name": "material-app", "dependencies": { "@angular/core": "^21.0.0", "@angular/material": "^21.0.0" } }

@@ -1,0 +1,28 @@
+import { detectProject } from '../detect/detect-project.js';
+import { choosePreset } from '../presets/choose-preset.js';
+import { listNames, PRESETS } from '../presets/presets.js';
+import { STYLES } from '../presets/styles.js';
+import { makeScope } from '../write/targets.js';
+import { makeBlock, NEVER_LIST } from '../write/make-block.js';
+import { removeInstall } from '../write/remove-install.js';
+import type { CliOptions } from './read-cli-options.js';
+
+/** Runs `declaudify prompt`: the block text (no markers), then the Never list. */
+export function runPrompt(options: CliOptions): string {
+  const scope = makeScope(options.dir, options.global === true, options.home);
+  const { preset, style } = choosePreset(scope, options.preset, options.style);
+  const project = scope.isGlobal ? null : detectProject(scope.root);
+  const never = NEVER_LIST.map((entry) => `- ${entry}`).join('\n');
+  return `${makeBlock(project, preset, style)}\n\nNever:\n${never}`;
+}
+
+/** Runs `declaudify remove`: removes both skill copies and both blocks, in a project or (with --global) in the home folder. */
+export function runRemove(options: CliOptions): string {
+  const removed = removeInstall(makeScope(options.dir, options.global === true, options.home));
+  return removed.length === 0 ? 'declaudify: nothing to remove.' : ['declaudify remove', 'Removed:', ...removed.map((path) => `  ${path}`)].join('\n');
+}
+
+/** Runs `declaudify list` (also `presets`): the presets and the styles. */
+export function runList(): string {
+  return `Presets (--preset, UX patterns per product type):\n${listNames(PRESETS)}\n\nStyles (--style, the default UI stack):\n${listNames(STYLES)}`;
+}

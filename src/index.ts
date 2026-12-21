@@ -1,0 +1,10 @@
+export { runChecks } from './check/run-checks.js';
+export { RULE_IDS } from './check/rules/index.js';
+export type { CheckOptions, Finding, Rule } from './check/check-types.js';
+export { detectProject } from './detect/detect-project.js';
+export type { ProjectFacts, Token } from './detect/project-types.js';
+export { PRESETS } from './presets/presets.js';
+export type { PresetName } from './presets/presets.js';
+export { installSkill } from './write/install-skill.js';
+export { writeBlock } from './write/managed-block.js';
+export { removeInstall } from './write/remove-install.js';
