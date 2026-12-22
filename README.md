@@ -1,30 +1,39 @@
-# declaudify
+# @ng-nomads/declaudify
 
-Not every site built with an AI agent should look like one.
+A CLI that makes AI coding agents (Claude Code, Codex, Mistral Vibe) build Angular UI with your design system instead of the default AI look, and finds what slipped through.
 
-AI coding agents fall back on the same look: a cream or purple gradient page, emoji as icons, three feature cards, glass blur and words like "seamless". declaudify gives Claude Code, Codex and Mistral Vibe something better to follow:
+Site: [declaudify.ngnomads.dev](https://declaudify.ngnomads.dev)
+
+## Quick start
+
+```sh
+npx @ng-nomads/declaudify init      # in your Angular project: the agent now reads the rules before it builds UI
+npx @ng-nomads/declaudify check     # find the tells of the default AI look in src
+npx @ng-nomads/declaudify init --global --style material3   # optional: your default style for all projects
+```
+
+`init` writes the skill and a short rules block into the project. `check` prints one line for each finding, with file, line, rule and fix. Needs Node 20 or later. No runtime dependencies.
+
+## Contents
+
+- [Why](#why)
+- [What init writes](#what-init-writes) and [Global install](#global-install)
+- [Styles](#styles), [Writing standards](#writing-standards) and [Presets](#presets)
+- [UX review (optional)](#ux-review-optional)
+- [Check](#check)
+- [Use it without the files](#use-it-without-the-files) and [Remove](#remove)
+- [Commands and options](#commands-and-options)
+- [Contributing](#contributing)
+
+## Why
+
+Not every site built with an AI agent should look like one. AI coding agents fall back on the same look: a cream or purple gradient page, emoji as icons, three feature cards, glass blur and words like "seamless". declaudify gives Claude Code, Codex and Mistral Vibe something better to follow:
 
 1. **Your project's own design system:** its component library, theme, colors and fonts, found automatically.
 2. **Your default style**, used when a project has none: Angular Material 3, the ngnomads.dev look, or Tailwind.
 3. **Real-world UX patterns** for the type of product: admin app, marketing site, shop, docs, forms or content.
 
 Then `declaudify check` finds what slipped through.
-
-## Quick start
-
-In an Angular project:
-
-```sh
-npx @ng-nomads/declaudify init
-```
-
-For all your projects at once, set your own default:
-
-```sh
-npx @ng-nomads/declaudify init --global --style material3
-```
-
-That is all. The agent now reads the rules before it builds UI.
 
 ## What init writes
 
@@ -182,26 +191,42 @@ npx @ng-nomads/declaudify remove --global   # your home folder
 
 It removes the skill copies and the blocks. It deletes `CLAUDE.md` or `AGENTS.md` only when nothing else is left in it.
 
-## Options
+## Commands and options
+
+| Command | What it does |
+| --- | --- |
+| `init` | Copy the skill into the project (or `--global`), write `references/project.md` and the rules block. |
+| `check [paths...]` | Check UI files (default: `src`) for tells of the default AI look. |
+| `report [file]` | Check `ux-review.json` (or `file`) and print the site score. Exit code 1: invalid. Exit code 2: below `--min`. |
+| `prompt` | Print the rules as plain text for `claude --append-system-prompt-file` or an API system prompt. |
+| `remove` | Remove the skill copies and the rules blocks. |
+| `list` | List the presets, the styles and the writing standards (alias: `presets`). |
+| `help`, `version` | Show the help or the version (also `-h`, `-v`). |
+
 
 | Option | Commands | Meaning |
 | --- | --- | --- |
-| `--dir <dir>` | all | The project folder. Default: the current folder. |
-| `--style <name>` | `init` | `material3`, `ngnomads` or `tailwind`. Default: the installed one, else `material3`. |
+| `--dir <dir>`, `-d` | all | The project folder. Default: the current folder. |
+| `--style <name>`, `-s` | `init`, `prompt` | `material3`, `ngnomads` or `tailwind`. Default: the installed one, else `material3`. |
 | `--writing <name>`, `-w` | `init`, `prompt` | `ste`, `plain`, `google` or `microsoft`. Default: the installed one, else `ste`. |
-| `--preset <name>` | `init` | The product type. Default: the installed one, else `saas-app`. |
+| `--preset <name>`, `-p` | `init`, `prompt` | The product type. Default: the installed one, else `saas-app`. |
 | `--agents <list>` | `init` | `claude`, `codex`, `vibe`. Default: all. |
 | `--review` | `init`, `prompt` | Install the optional UX review skill. Default: off, or the choice of the last run. |
 | `--no-review` | `init`, `prompt` | Turn the UX review skill off and remove its folders. |
 | `--min <score>` | `report` | Exit code 2 when the site score is below this (1 to 5). |
-| `--global` | `init`, `remove` | Your home folder, for all projects. |
+| `--global`, `-g` | `init`, `remove` | Your home folder, for all projects. |
 | `--strict` | `check` | Exit code 1 on a warning. |
 | `--ignore <rules>` | `check` | Rule ids to skip. |
 | `--json` | `check`, `report` | Print JSON. |
+| `--home <dir>` | `init`, `remove` | With `--global`: another home folder (also `DECLAUDIFY_HOME`). For tests. |
 
-## Requirements
+## Contributing
 
-Node 20 or later. No runtime dependencies.
+Source and issues: [github.com/ng-nomads/declaudify](https://github.com/ng-nomads/declaudify). Build and try the CLI:
+
+```sh
+npm ci && npm run build && node dist/cli/main.js help
+```
 
 ## License
 
