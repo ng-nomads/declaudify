@@ -76,7 +76,7 @@ The skill has one file for each standard in `references/writing/`. The agent rea
 
 ## UX review
 
-The skill has `references/review.md`. After the agent builds a screen, it names the screen type (landing page, form, dashboard, settings) and counts sections, nav items, buttons and words. It gives the screen a score from 1 to 5 for each of four laws: Hick's Law, Miller's Law, progressive disclosure and visual hierarchy. The counts are signals, not hard limits: a dashboard can have one main action in each panel. The agent ranks the screens from the lowest score and fixes the top problems with a short list of approved patterns.
+The skill has `references/review.md`. After the agent builds a screen, it names the screen type (landing page, form, dashboard, settings) and counts sections, nav items, buttons and words. It scores the 30 laws of UX from [lawsofux.com](https://lawsofux.com) from 1 to 5, in five categories: choices and decisions, memory and attention, perception and layout, expectations, interaction and time. The report gives a score for each law, each category and the whole site, with what is violated and what to improve. The counts are signals, not hard limits: a dashboard can have one main action in each panel. The agent ranks the screens from the lowest score and fixes the top problems with a short list of approved patterns.
 
 ## Presets
 

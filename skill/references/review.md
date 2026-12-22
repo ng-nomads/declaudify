@@ -36,20 +36,26 @@ A count above the signal is not always a problem. A dashboard with 3 panels,
 each with its own "Add" button, is fine. A problem is when the user cannot
 see what to do first.
 
-## Four laws
+## The laws
 
-1. **Hick's Law.** More choices give slower decisions. Remove choices, or
-   split them into steps.
-2. **Miller's Law.** People hold about 5 to 7 items in mind. Put content in
-   groups that are easy to scan.
+`laws.md` has the 30 laws of UX in 5 categories: choices and decisions,
+memory and attention, perception and layout, expectations, interaction and
+time. For each law it says what to check and the usual fix. Read it before
+you score.
+
+Four laws cause most overload, so check them first:
+
+1. **Hick's Law.** More choices give slower decisions.
+2. **Miller's Law.** People hold about 5 to 7 items in mind.
 3. **Progressive disclosure.** Show the main things first. Hide details
-   until the user asks for them.
+   until the user asks for them. (This is the fix for Cognitive Load.)
 4. **Visual hierarchy.** The eye must see one thing first in each task area.
-   The main action of that area is the most visible.
+   (Von Restorff Effect and Selective Attention.)
 
 ## Score
 
-Give each law a score from 1 to 5 for the screen. Use the counts as evidence.
+Score each law of `laws.md` from 1 to 5, or `n/a` when it does not apply.
+Use the counts as evidence.
 
 | Score | Meaning |
 | --- | --- |
@@ -59,8 +65,11 @@ Give each law a score from 1 to 5 for the screen. Use the counts as evidence.
 | 2 | Overload. The user can miss the main task. |
 | 1 | The user cannot find what to do. |
 
-The screen score is the average of the four laws. Rank the screens of the
-site from the lowest score to the highest, and fix the lowest first.
+- Law score: for the site. Use the lowest screen as the score of the law.
+- Category score: the average of its laws, without `n/a`.
+- Site score: the average of the five category scores.
+- Screen score: the average of the five categories on that screen. Rank the
+  screens from the lowest score, and fix the lowest first.
 
 ## Approved fixes
 
@@ -96,27 +105,29 @@ Use only these patterns. Do not invent others.
 
 ## Report format
 
-Write the report in this order. Rank the problems by impact. No filler.
+Write the report in this order. Rank by impact. No filler.
 
-1. **Scores.** A table: each screen, its type, a score for each law, and the
-   average. Lowest first.
-2. **Primary goal.** For each low screen: the main action of each task area,
-   and what competes with it.
-3. **Problems.** For each one, give the element, the file, the law, and the
-   count.
-4. **Before and after.** For each problem, give the fix from the approved
-   list. Add a small wireframe or the new micro-copy.
+1. **Site score.** One line: the site score, then the five category scores.
+2. **Law scores.** One table with all 30 laws. For each law: its category,
+   the score, what is violated (element, file, count), and what to improve.
+   For a law with score 5 or `n/a`, write "-" in the last two columns.
+3. **Screens.** One table: each screen, its type, the five category scores,
+   and the average. Lowest first.
+4. **Before and after.** For the top problems, the fix from the approved
+   list, with a small wireframe or the new micro-copy.
 
 ```md
-1. Scores
-   | Screen | Type | Hick | Miller | Disclosure | Hierarchy | Average |
-   | Home | landing | 2 | 3 | 4 | 2 | 2.75 |
-   | Orders | dashboard | 4 | 4 | 3 | 4 | 3.75 |
-2. Home, primary goal: "Start free trial". Competes with: 4 other buttons in the hero.
-3. Problems
-   - Hero buttons, home.html:12. Hick's Law. 5 buttons in one viewport.
+1. Site score: 3.4 (choices 2.8, memory 3.5, layout 3.9, expectations 4.0, interaction 2.9)
+2. Law scores
+   | Law | Category | Score | Violated | Improve |
+   | Hick's Law | choices | 2 | Hero, home.html:12: 5 buttons | 1 primary + 1 text link |
+   | Fitts's Law | interaction | 3 | Row icons, orders.html:40: 24 px | 44 px targets |
+   | Jakob's Law | expectations | 5 | - | - |
+3. Screens
+   | Screen | Type | Choices | Memory | Layout | Expectations | Interaction | Average |
+   | Home | landing | 2.0 | 3.0 | 3.5 | 4.0 | 3.0 | 3.1 |
 4. Before -> after
-   - 5 buttons -> 1 primary ("Start free trial") + 1 text link ("See pricing").
+   - Hero: 5 buttons -> 1 primary ("Start free trial") + 1 text link ("See pricing").
 ```
 
-Then fix the top problems, score the screen again, and run the check again.
+Then fix the top problems, score again, and run the check again.

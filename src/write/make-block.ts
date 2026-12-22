@@ -25,7 +25,7 @@ export function makeBlock(project: ProjectFacts | null, preset: PresetName, styl
     `- Product type: ${preset}. Follow \`references/presets/${preset}.md\` of the skill.`,
     `- Writing: ${writing}. Follow \`references/writing/${writing}.md\` of the skill for UI text and docs.`,
     `- Never: ${NEVER_LIST.join(', ')}.`,
-    '- After UI changes, review the screen with `references/review.md` and score it on the four UX laws.',
+    '- After UI changes, review the screen with `references/review.md` and score it on the laws of UX in `references/laws.md`.',
     '- After UI changes, run `npx @ng-nomads/declaudify check` and fix what it reports.',
   ].join('\n');
 }

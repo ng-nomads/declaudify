@@ -48,7 +48,8 @@ Do these steps in this order for every UI task.
 7. **Run the checker.** Run `npx @ng-nomads/declaudify check`. Fix each
    finding. Run it again until it reports no findings.
 8. **Review.** After you build or change a screen, review it with
-   `references/review.md` and fix the top problems.
+   `references/review.md`. Score the 30 laws of `references/laws.md`, each
+   category and the site, then fix the lowest scores first.
 9. **Report.** Name the style or design system, the writing standard, and the
    components you used.
 
