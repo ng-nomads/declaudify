@@ -16,8 +16,10 @@ export const NEVER_LIST = [
   'fake people or stats',
 ];
 
+const REVIEW_LINE = '- After UI changes, use the `declaudify-review` skill: score the laws of UX and fix the lowest first.';
+
 /** Makes the text of the managed block (without the markers). Same facts give the same text. */
-export function makeBlock(project: ProjectFacts | null, preset: PresetName, style: StyleName, writing: WritingName): string {
+export function makeBlock(project: ProjectFacts | null, preset: PresetName, style: StyleName, writing: WritingName, review = false): string {
   return [
     '## UI and UX',
     'Do not make this app look like a default AI-built site. Before you build or change any UI, read the `declaudify` skill.',
@@ -25,7 +27,7 @@ export function makeBlock(project: ProjectFacts | null, preset: PresetName, styl
     `- Product type: ${preset}. Follow \`references/presets/${preset}.md\` of the skill.`,
     `- Writing: ${writing}. Follow \`references/writing/${writing}.md\` of the skill for UI text and docs.`,
     `- Never: ${NEVER_LIST.join(', ')}.`,
-    '- After UI changes, review the screen with `references/review.md` and score it on the laws of UX in `references/laws.md`.',
+    ...(review ? [REVIEW_LINE] : []),
     '- After UI changes, run `npx @ng-nomads/declaudify check` and fix what it reports.',
   ].join('\n');
 }

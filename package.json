@@ -44,6 +44,7 @@
     "dist/**/*.js",
     "dist/**/*.d.ts",
     "skill",
+    "skill-review",
     "README.md",
     "LICENSE"
   ],

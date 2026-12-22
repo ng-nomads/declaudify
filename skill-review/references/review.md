@@ -5,7 +5,7 @@ a UX review. It finds information overload and choice paralysis. When a
 screen shows too many options, users lose interest and leave.
 
 The fixes here must use the project's design system and the chosen style.
-Never add an AI tell to fix a problem (see `tells.md`). Example: "chunk the
+Never add an AI tell to fix a problem (see `references/tells.md` of the `declaudify` skill). Example: "chunk the
 content" does not mean "put cards everywhere" (`card-overuse`).
 
 ## How to look
@@ -105,29 +105,39 @@ Use only these patterns. Do not invent others.
 
 ## Report format
 
-Write the report in this order. Rank by impact. No filler.
+Write two things. Rank by impact. No filler.
 
-1. **Site score.** One line: the site score, then the five category scores.
-2. **Law scores.** One table with all 30 laws. For each law: its category,
-   the score, what is violated (element, file, count), and what to improve.
-   For a law with score 5 or `n/a`, write "-" in the last two columns.
-3. **Screens.** One table: each screen, its type, the five category scores,
-   and the average. Lowest first.
-4. **Before and after.** For the top problems, the fix from the approved
-   list, with a small wireframe or the new micro-copy.
+### 1. The file `ux-review.json`
+
+Write it at the project root. It must follow `references/report.schema.json`.
+Include all 30 laws, exactly as named in `laws.md`.
+
+- `site.score`: the average of the five category scores.
+- `site.categories`: `choices`, `memory`, `layout`, `expectations`,
+  `interaction`. Each is the average of its laws, without `null`.
+- `laws`: one entry for each law, with `law`, `category`, `score` (1 to 5, or
+  `null` for n/a), `violations` (element, file, line, count, reason) and
+  `improve` (a list of fixes). For a law with score 5 or `null`, use empty
+  lists.
+- `screens`: each screen with its `name`, `type`, the five category scores and
+  the `average`. Lowest first.
+
+Run `npx @ng-nomads/declaudify report` to check the file. Use `--min 3.5` to
+fail when the site score is too low.
+
+### 2. A short markdown summary
+
+Print: the site score, the five category scores, and the five lowest laws with
+the reason and the improvement.
 
 ```md
-1. Site score: 3.4 (choices 2.8, memory 3.5, layout 3.9, expectations 4.0, interaction 2.9)
-2. Law scores
-   | Law | Category | Score | Violated | Improve |
-   | Hick's Law | choices | 2 | Hero, home.html:12: 5 buttons | 1 primary + 1 text link |
-   | Fitts's Law | interaction | 3 | Row icons, orders.html:40: 24 px | 44 px targets |
-   | Jakob's Law | expectations | 5 | - | - |
-3. Screens
-   | Screen | Type | Choices | Memory | Layout | Expectations | Interaction | Average |
-   | Home | landing | 2.0 | 3.0 | 3.5 | 4.0 | 3.0 | 3.1 |
-4. Before -> after
-   - Hero: 5 buttons -> 1 primary ("Start free trial") + 1 text link ("See pricing").
+Site score: 3.4 (choices 2.8, memory 3.5, layout 3.9, expectations 4.0, interaction 2.9)
+
+| Law | Score | Reason | Improve |
+| --- | --- | --- | --- |
+| Hick's Law | 2 | Hero, home.html:12: 5 buttons | 1 primary + 1 text link |
+| Fitts's Law | 3 | Row icons, orders.html:40: 24 px | 44 px targets |
 ```
 
-Then fix the top problems, score again, and run the check again.
+Then fix the top problems with the approved fixes, score again, and run the
+report command again.

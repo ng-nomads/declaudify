@@ -8,11 +8,11 @@ const NEW_PROJECT_SECTION = '## New project\nNew project: no code yet. Use the d
 const NO_DESIGN_SYSTEM_SECTION = '## No design system found\nUse the default style below.';
 const GLOBAL_SECTION = '## Global default\nGlobal default. In a project with its own design system, that wins.';
 
-/** Makes references/project.md: preset, style, writing standard and (for a project) its design system. `project` is null for a global install. */
-export function makeProjectMarkdown(preset: PresetName, style: StyleName, writing: WritingName, project: ProjectFacts | null): string {
+/** Makes references/project.md: preset, style, writing standard, review on or off and (for a project) its design system. `project` is null for a global install. */
+export function makeProjectMarkdown(preset: PresetName, style: StyleName, writing: WritingName, review: boolean, project: ProjectFacts | null): string {
   const sections = [
     '# This project',
-    `Preset: ${preset}\nStyle: ${style}\nWriting: ${writing}`,
+    `Preset: ${preset}\nStyle: ${style}\nWriting: ${writing}\nReview: ${review ? 'on' : 'off'}`,
     project === null ? GLOBAL_SECTION : pickMainSection(project),
     project === null ? `Otherwise follow \`references/styles/${style}.md\`.` : makeStyleSentence(style),
     project === null ? '' : makeTokenSection(project),

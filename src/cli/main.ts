@@ -4,6 +4,7 @@ import { HELP_TEXT } from './help-text.js';
 import { readCliOptions, readDeclaudifyVersion } from './read-cli-options.js';
 import { runCheckCommand } from './run-check-command.js';
 import { runInit } from './run-init.js';
+import { runReportCommand } from '../review/run-report-command.js';
 import { runList, runPrompt, runRemove } from './run-simple-commands.js';
 
 function main(): string {
@@ -21,6 +22,11 @@ function main(): string {
       return runRemove(options);
     case 'list':
       return runList();
+    case 'report': {
+      const { text, exitCode } = runReportCommand({ dir: options.dir, file: options.paths[0], min: options.min, json: options.json });
+      process.exitCode = exitCode;
+      return text;
+    }
     case 'check': {
       const { text, exitCode } = runCheckCommand(options);
       process.exitCode = exitCode;

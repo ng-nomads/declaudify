@@ -269,7 +269,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
         <button class="copy" aria-live="polite" type="button" data-copy="hero-cmd" aria-label="Copy the init command">Copy</button>
       </div>
     </div>
-    <p class="hero-links">Version 1.1.0 · Node 20 or later · No runtime dependencies · <a href="https://www.npmjs.com/package/@ng-nomads/declaudify" target="_blank" rel="noopener">Package on npm</a> · <a href="https://github.com/ng-nomads/declaudify" target="_blank" rel="noopener">Source on GitHub</a></p>
+    <p class="hero-links">Version 1.2.0 · Node 20 or later · No runtime dependencies · <a href="https://www.npmjs.com/package/@ng-nomads/declaudify" target="_blank" rel="noopener">Package on npm</a> · <a href="https://github.com/ng-nomads/declaudify" target="_blank" rel="noopener">Source on GitHub</a></p>
   </div>
 
   <section id="problem" aria-labelledby="problem-title">
@@ -392,8 +392,8 @@ Before you build or change any UI, read the `declaudify` skill.
       </div>
 
       <div class="sub">
-        <h3>UX review</h3>
-        <p class="intro">After a screen is built, the agent scores the 30 laws of UX from 1 to 5, in five categories, and gives a score for each law, each category and the site, with what is violated and what to improve. It knows the screen type, so a dashboard can have one main action in each panel. It ranks the screens and fixes the lowest first.</p>
+        <h3>UX review (optional)</h3>
+        <p class="intro">An optional skill. Install it with <code>init --review</code>. After a screen is built, the agent scores the 30 laws of UX from 1 to 5, in five categories, and writes a JSON report (<code>ux-review.json</code>) with a score for each law, each category and the site, with what is violated and what to improve. <code>declaudify report</code> checks the report and its scores, and <code>--min 3.5</code> fails a CI job when the site score is too low. It knows the screen type, so a dashboard can have one main action in each panel. It ranks the screens and fixes the lowest first.</p>
       </div>
 
       <div class="sub">

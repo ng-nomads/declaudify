@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, rmdirSync, rmSync } from 'node:fs';
 import { dirname, relative } from 'node:path';
 import { removeBlock } from './managed-block.js';
-import { listBlockFiles, listSkillFolders, type InstallScope } from './targets.js';
+import { listBlockFiles, listReviewFolders, listSkillFolders, type InstallScope } from './targets.js';
 
 /** Removes one skill folder, then its parent folders when they are empty (never above the scope root). Tells if it removed something. */
 export function removeSkillFolder(scope: InstallScope, folder: string): boolean {
@@ -31,9 +31,9 @@ function isBelow(root: string, path: string): boolean {
   return way !== '' && !way.startsWith('..');
 }
 
-/** Removes both skill copies and both managed blocks of a scope (a project, or the home folder). Gives the paths it changed. */
+/** Removes both skill copies, the review skill copies and both managed blocks of a scope (a project, or the home folder). Gives the paths it changed. */
 export function removeInstall(scope: InstallScope): string[] {
   const files = listBlockFiles(scope).filter((file) => removeBlockAndFolders(scope, file));
-  const folders = listSkillFolders(scope).filter((folder) => removeSkillFolder(scope, folder));
+  const folders = [...listSkillFolders(scope), ...listReviewFolders(scope)].filter((folder) => removeSkillFolder(scope, folder));
   return [...folders, ...files];
 }

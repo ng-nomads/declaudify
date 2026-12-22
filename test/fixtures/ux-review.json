@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "date": "2026-12-22",
+  "site": {
+    "score": 3.32,
+    "categories": {
+      "choices": 3.4,
+      "memory": 3.29,
+      "layout": 3.0,
+      "expectations": 3.4,
+      "interaction": 3.5
+    }
+  },
+  "laws": [
+    {
+      "law": "Hick's Law",
+      "category": "choices",
+      "score": 2,
+      "violations": [
+        {
+          "element": "Hero",
+          "file": "src/app/home.html",
+          "line": 12,
+          "count": "5 buttons",
+          "reason": "5 buttons compete in the hero"
+        }
+      ],
+      "improve": [
+        "1 primary button + 1 text link"
+      ]
+    },
+    {
+      "law": "Choice Overload",
+      "category": "choices",
+      "score": 3,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Choice Overload"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Choice Overload"
+      ]
+    },
+    {
+      "law": "Occam's Razor",
+      "category": "choices",
+      "score": 4,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Occam's Razor"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Occam's Razor"
+      ]
+    },
+    {
+      "law": "Pareto Principle",
+      "category": "choices",
+      "score": 5,
+      "violations": [],
+      "improve": []
+    },
+    {
+      "law": "Tesler's Law",
+      "category": "choices",
+      "score": 3,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Tesler's Law"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Tesler's Law"
+      ]
+    },
+    {
+      "law": "Miller's Law",
+      "category": "memory",
+      "score": 4,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Miller's Law"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Miller's Law"
+      ]
+    },
+    {
+      "law": "Chunking",
+      "category": "memory",
+      "score": 2,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Chunking"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Chunking"
+      ]
+    },
+    {
+      "law": "Working Memory",
+      "category": "memory",
+      "score": 3,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Working Memory"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Working Memory"
+      ]
+    },
+    {
+      "law": "Cognitive Load",
+      "category": "memory",
+      "score": 2,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Cognitive Load"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Cognitive Load"
+      ]
+    },
+    {
+      "law": "Selective Attention",
+      "category": "memory",
+      "score": 3,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Selective Attention"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Selective Attention"
+      ]
+    },
+    {
+      "law": "Serial Position Effect",
+      "category": "memory",
+      "score": 4,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Serial Position Effect"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Serial Position Effect"
+      ]
+    },
+    {
+      "law": "Von Restorff Effect",
+      "category": "memory",
+      "score": 5,
+      "violations": [],
+      "improve": []
+    },
+    {
+      "law": "Zeigarnik Effect",
+      "category": "memory",
+      "score": null,
+      "violations": [],
+      "improve": []
+    },
+    {
+      "law": "Law of Proximity",
+      "category": "layout",
+      "score": 4,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Law of Proximity"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Law of Proximity"
+      ]
+    },
+    {
+      "law": "Law of Common Region",
+      "category": "layout",
+      "score": 2,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Law of Common Region"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Law of Common Region"
+      ]
+    },
+    {
+      "law": "Law of Similarity",
+      "category": "layout",
+      "score": 3,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Law of Similarity"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Law of Similarity"
+      ]
+    },
+    {
+      "law": "Law of Uniform Connectedness",
+      "category": "layout",
+      "score": 2,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Law of Uniform Connectedness"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Law of Uniform Connectedness"
+      ]
+    },
+    {
+      "law": "Law of Prägnanz",
+      "category": "layout",
+      "score": 3,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Law of Prägnanz"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Law of Prägnanz"
+      ]
+    },
+    {
+      "law": "Aesthetic-Usability Effect",
+      "category": "layout",
+      "score": 4,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Aesthetic-Usability Effect"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Aesthetic-Usability Effect"
+      ]
+    },
+    {
+      "law": "Jakob's Law",
+      "category": "expectations",
+      "score": 5,
+      "violations": [],
+      "improve": []
+    },
+    {
+      "law": "Mental Model",
+      "category": "expectations",
+      "score": 3,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Mental Model"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Mental Model"
+      ]
+    },
+    {
+      "law": "Paradox of the Active User",
+      "category": "expectations",
+      "score": 4,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Paradox of the Active User"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Paradox of the Active User"
+      ]
+    },
+    {
+      "law": "Postel's Law",
+      "category": "expectations",
+      "score": 2,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Postel's Law"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Postel's Law"
+      ]
+    },
+    {
+      "law": "Cognitive Bias",
+      "category": "expectations",
+      "score": 3,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Cognitive Bias"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Cognitive Bias"
+      ]
+    },
+    {
+      "law": "Fitts's Law",
+      "category": "interaction",
+      "score": 2,
+      "violations": [
+        {
+          "element": "Row icons",
+          "file": "src/app/orders.html",
+          "line": 40,
+          "count": "24 px",
+          "reason": "Touch targets are 24 px"
+        }
+      ],
+      "improve": [
+        "Use 44 px targets"
+      ]
+    },
+    {
+      "law": "Doherty Threshold",
+      "category": "interaction",
+      "score": 3,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Doherty Threshold"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Doherty Threshold"
+      ]
+    },
+    {
+      "law": "Goal-Gradient Effect",
+      "category": "interaction",
+      "score": 4,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Goal-Gradient Effect"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Goal-Gradient Effect"
+      ]
+    },
+    {
+      "law": "Flow",
+      "category": "interaction",
+      "score": 5,
+      "violations": [],
+      "improve": []
+    },
+    {
+      "law": "Parkinson's Law",
+      "category": "interaction",
+      "score": 3,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Parkinson's Law"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Parkinson's Law"
+      ]
+    },
+    {
+      "law": "Peak-End Rule",
+      "category": "interaction",
+      "score": 4,
+      "violations": [
+        {
+          "element": "Main screen",
+          "file": "src/app/home.html",
+          "reason": "Some friction in Peak-End Rule"
+        }
+      ],
+      "improve": [
+        "Apply the usual fix of Peak-End Rule"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "name": "Home",
+      "type": "landing",
+      "scores": {
+        "choices": 3.4,
+        "memory": 3.29,
+        "layout": 3.0,
+        "expectations": 3.4,
+        "interaction": 3.5
+      },
+      "average": 3.32
+    },
+    {
+      "name": "Orders",
+      "type": "dashboard",
+      "scores": {
+        "choices": 3.4,
+        "memory": 3.29,
+        "layout": 3.0,
+        "expectations": 3.4,
+        "interaction": 3.5
+      },
+      "average": 3.32
+    }
+  ]
+}

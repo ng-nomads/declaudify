@@ -39,6 +39,11 @@ function checkWriting(name: string): WritingName {
   return name;
 }
 
+/** Tells if the review skill is on: the requested choice, else the `Review:` line of an installed project.md, else off. */
+export function chooseReview(scope: InstallScope, requested?: boolean): boolean {
+  return requested ?? readInstalledValue(scope, 'Review') === 'on';
+}
+
 /** Reads a line such as `Preset: docs` of an installed references/project.md. */
 export function readInstalledValue(scope: InstallScope, key: string): string | null {
   for (const folder of listSkillFolders(scope)) {

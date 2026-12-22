@@ -33,7 +33,8 @@ That is all. The agent now reads the rules before it builds UI.
 | `.claude/skills/declaudify/` | The skill, for Claude Code. |
 | `.agents/skills/declaudify/` | The same skill, for Codex and Mistral Vibe. |
 | `references/project.md` (in each skill copy) | What declaudify found: component library, theme, tokens, fonts, style and preset. |
-| A block in `CLAUDE.md` and `AGENTS.md` | Eight short lines that tell the agent to use the skill. |
+| A block in `CLAUDE.md` and `AGENTS.md` | Short lines that tell the agent to use the skill. |
+| `.claude/skills/declaudify-review/` and `.agents/skills/declaudify-review/` | The optional UX review skill. Only with `--review`. |
 
 The block sits between `<!-- declaudify:start -->` and `<!-- declaudify:end -->`. declaudify changes only that block. It writes no dates or branch names, so a second run changes nothing unless your project changed.
 
@@ -74,9 +75,51 @@ A new project with no code uses the style as it is. The agent does not build a c
 
 The skill has one file for each standard in `references/writing/`. The agent reads the file before it writes text. The files are short summaries in our own words, not the official guides.
 
-## UX review
+## UX review (optional)
 
-The skill has `references/review.md`. After the agent builds a screen, it names the screen type (landing page, form, dashboard, settings) and counts sections, nav items, buttons and words. It scores the 30 laws of UX from [lawsofux.com](https://lawsofux.com) from 1 to 5, in five categories: choices and decisions, memory and attention, perception and layout, expectations, interaction and time. The report gives a score for each law, each category and the whole site, with what is violated and what to improve. The counts are signals, not hard limits: a dashboard can have one main action in each panel. The agent ranks the screens from the lowest score and fixes the top problems with a short list of approved patterns.
+The UX review is a separate skill, `declaudify-review`. It is off by default. Turn it on:
+
+```sh
+npx @ng-nomads/declaudify init --review            # this project
+npx @ng-nomads/declaudify init --global --review   # all your projects
+```
+
+`init` then copies the skill next to `declaudify`, in the same folders for the same agents, and adds one line to the rules block. A later `init` keeps the choice. Use `--no-review` to turn it off and remove the folders.
+
+After the agent builds a screen, it names the screen type (landing page, form, dashboard, settings) and counts sections, nav items, buttons and words. It scores the 30 laws of UX from [lawsofux.com](https://lawsofux.com) from 1 to 5, in five categories: choices and decisions, memory and attention, perception and layout, expectations, interaction and time. The counts are signals, not hard limits: a dashboard can have one main action in each panel. The agent ranks the screens from the lowest score and fixes the top problems with a short list of approved patterns.
+
+The agent writes the result to `ux-review.json` at the project root, and prints a short summary. The file follows a JSON Schema (draft 2020-12): `skill-review/references/report.schema.json` in the package, and in each installed `declaudify-review` folder. It has a score for each law, each category and the site, with what is violated (element, file, line, reason) and what to improve.
+
+`declaudify report` checks the file: all 30 laws once, valid scores, and category and site scores that match the law scores (difference at most 0.05). Use `--min` in CI. Exit code 0 is ok, 1 is an invalid file, 2 is a site score below `--min`.
+
+```sh
+npx @ng-nomads/declaudify report              # ux-review.json
+npx @ng-nomads/declaudify report --min 3.5    # exit code 2 below 3.5
+```
+
+```
+Site score: 3.32
+
+Category       Score
+  choices       3.40
+  memory        3.29
+  layout        3.00
+  expectations  3.40
+  interaction   3.50
+
+  Law                           Category      Score  Violation / improvement
+  Hick's Law                    choices       2      5 buttons compete i... 1 primary button + 1 ...
+  Chunking                      memory        2      Some friction in Ch... Apply the usual fix o...
+  Cognitive Load                memory        2      Some friction in Co... Apply the usual fix o...
+  Law of Common Region          layout        2      Some friction in La... Apply the usual fix o...
+  Law of Uniform Connectedness  layout        2      Some friction in La... Apply the usual fix o...
+  Postel's Law                  expectations  2      Some friction in Po... Apply the usual fix o...
+  Fitts's Law                   interaction   2      Touch targets are 2... Use 44 px targets
+  Choice Overload               choices       3      Some friction in Ch... Apply the usual fix o...
+  Tesler's Law                  choices       3      Some friction in Te... Apply the usual fix o...
+  Working Memory                memory        3      Some friction in Wo... Apply the usual fix o...
+  ...
+```
 
 ## Presets
 
@@ -148,10 +191,13 @@ It removes the skill copies and the blocks. It deletes `CLAUDE.md` or `AGENTS.md
 | `--writing <name>`, `-w` | `init`, `prompt` | `ste`, `plain`, `google` or `microsoft`. Default: the installed one, else `ste`. |
 | `--preset <name>` | `init` | The product type. Default: the installed one, else `saas-app`. |
 | `--agents <list>` | `init` | `claude`, `codex`, `vibe`. Default: all. |
+| `--review` | `init`, `prompt` | Install the optional UX review skill. Default: off, or the choice of the last run. |
+| `--no-review` | `init`, `prompt` | Turn the UX review skill off and remove its folders. |
+| `--min <score>` | `report` | Exit code 2 when the site score is below this (1 to 5). |
 | `--global` | `init`, `remove` | Your home folder, for all projects. |
 | `--strict` | `check` | Exit code 1 on a warning. |
 | `--ignore <rules>` | `check` | Rule ids to skip. |
-| `--json` | `check` | Print JSON. |
+| `--json` | `check`, `report` | Print JSON. |
 
 ## Requirements
 

@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ngnomads.dev/declaudify/report.schema.json",
+  "title": "declaudify UX review report (ux-review.json)",
+  "type": "object",
+  "required": [
+    "version",
+    "date",
+    "site",
+    "laws",
+    "screens"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "site": {
+      "type": "object",
+      "required": [
+        "score",
+        "categories"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "categories": {
+          "$ref": "#/$defs/categoryScores"
+        }
+      }
+    },
+    "laws": {
+      "type": "array",
+      "minItems": 30,
+      "maxItems": 30,
+      "items": {
+        "$ref": "#/$defs/law"
+      }
+    },
+    "screens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/screen"
+      }
+    }
+  },
+  "$defs": {
+    "categoryKey": {
+      "enum": [
+        "choices",
+        "memory",
+        "layout",
+        "expectations",
+        "interaction"
+      ]
+    },
+    "categoryScores": {
+      "type": "object",
+      "required": [
+        "choices",
+        "memory",
+        "layout",
+        "expectations",
+        "interaction"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "choices": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "memory": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "layout": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "expectations": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "interaction": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    },
+    "law": {
+      "type": "object",
+      "required": [
+        "law",
+        "category",
+        "score",
+        "violations",
+        "improve"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "law": {
+          "enum": [
+            "Hick's Law",
+            "Choice Overload",
+            "Occam's Razor",
+            "Pareto Principle",
+            "Tesler's Law",
+            "Miller's Law",
+            "Chunking",
+            "Working Memory",
+            "Cognitive Load",
+            "Selective Attention",
+            "Serial Position Effect",
+            "Von Restorff Effect",
+            "Zeigarnik Effect",
+            "Law of Proximity",
+            "Law of Common Region",
+            "Law of Similarity",
+            "Law of Uniform Connectedness",
+            "Law of Prägnanz",
+            "Aesthetic-Usability Effect",
+            "Jakob's Law",
+            "Mental Model",
+            "Paradox of the Active User",
+            "Postel's Law",
+            "Cognitive Bias",
+            "Fitts's Law",
+            "Doherty Threshold",
+            "Goal-Gradient Effect",
+            "Flow",
+            "Parkinson's Law",
+            "Peak-End Rule"
+          ]
+        },
+        "category": {
+          "$ref": "#/$defs/categoryKey"
+        },
+        "score": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "violations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/violation"
+          }
+        },
+        "improve": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "violation": {
+      "type": "object",
+      "required": [
+        "element",
+        "file",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "element": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "count": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "screen": {
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "scores",
+        "average"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "landing",
+            "form",
+            "dashboard",
+            "settings",
+            "other"
+          ]
+        },
+        "scores": {
+          "$ref": "#/$defs/categoryScores"
+        },
+        "average": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        }
+      }
+    }
+  }
+}

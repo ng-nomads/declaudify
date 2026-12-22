@@ -1,5 +1,5 @@
 import { homedir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 /** The agents that declaudify installs for. */
 export const AGENTS = ['claude', 'codex', 'vibe'] as const;
@@ -64,6 +64,21 @@ export function pickSkillFolders(scope: InstallScope, agents: Agent[]): string[]
 /** Gives the rules files (absolute) that the agents need. */
 export function pickBlockFiles(scope: InstallScope, agents: Agent[]): string[] {
   return [...new Set(collect(scope, agents).map((target) => target.blockFile))];
+}
+
+/** The review skill folder that sits next to a declaudify skill folder. */
+export function reviewFolderOf(skillFolder: string): string {
+  return join(dirname(skillFolder), 'declaudify-review');
+}
+
+/** Gives the review skill folders (absolute) that the agents need. */
+export function pickReviewFolders(scope: InstallScope, agents: Agent[]): string[] {
+  return pickSkillFolders(scope, agents).map(reviewFolderOf);
+}
+
+/** Gives the review skill folders of all agents. */
+export function listReviewFolders(scope: InstallScope): string[] {
+  return listSkillFolders(scope).map(reviewFolderOf);
 }
 
 /** Gives the skill folders of all agents. */

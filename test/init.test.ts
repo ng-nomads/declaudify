@@ -95,8 +95,9 @@ describe('init', () => {
   it('copies the writing folder of the real skill', () => {
     const dir = copyFixture('plain-app');
     runInit(readCliOptions(['init', '--dir', dir]));
-    expect(read(dir, 'CLAUDE.md')).toContain('review the screen with `references/review.md`');
-    expect(existsSync(join(dir, '.claude/skills/declaudify/references/review.md'))).toBe(true);
+    expect(read(dir, 'CLAUDE.md')).not.toContain('declaudify-review');
+    expect(existsSync(join(dir, '.claude/skills/declaudify/references/review.md'))).toBe(false);
+    expect(existsSync(join(dir, '.claude/skills/declaudify-review'))).toBe(false);
     for (const name of ['ste', 'plain', 'google', 'microsoft']) {
       expect(existsSync(join(dir, `.claude/skills/declaudify/references/writing/${name}.md`))).toBe(true);
     }
@@ -108,7 +109,7 @@ describe('init', () => {
     expect(runList()).toContain('tailwind');
     expect(runList()).toContain('Writing standards (--writing');
     expect(runList()).toContain('microsoft');
-    expect(runList().split('\n')).toHaveLength(18);
+    expect(runList().split('\n')).toHaveLength(20);
     init(dir);
     expect(runRemove(readCliOptions(['remove', '--dir', dir]))).toContain('CLAUDE.md');
     expect(['.claude', '.agents', 'CLAUDE.md', 'AGENTS.md'].some((path) => existsSync(join(dir, path)))).toBe(false);
