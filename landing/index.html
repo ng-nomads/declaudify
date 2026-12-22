@@ -143,13 +143,6 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
 .after { margin: 16px 0 0; color: var(--ink-3); font-size: 15px; }
 
 /* The tells: one row per tell, the default look and what the agent does in its place. */
-.tells { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 16px; }
-.tells th, .tells td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.tells tr:last-child td { border-bottom: 0; }
-.tells thead th { font-weight: 500; color: var(--ink-3); font-size: 14px; background: var(--surface-2); }
-.tells tbody th { font-weight: 500; color: var(--ink); width: 26%; }
-.tells td { color: var(--ink-2); width: 37%; }
-.tells .label { display: none; }
 
 /* Steps: number, text on the left, code on the right. */
 .step + .step { margin-top: 48px; }
@@ -225,14 +218,6 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
   .step + .step { margin-top: 40px; }
   .code pre { font-size: 13px; }
   .rows li, .tools li { grid-template-columns: 1fr; }
-  /* The tells table becomes one block per tell, with a label on each value. */
-  .tells thead { display: none; }
-  .tells tr, .tells th, .tells td { display: block; width: auto; }
-  .tells tbody th { width: auto; padding: 14px 16px 4px; border-bottom: 0; }
-  .tells td { padding: 2px 16px; border-bottom: 0; font-size: 15px; }
-  .tells td:last-child { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-  .tells tr:last-child td:last-child { border-bottom: 0; }
-  .tells .label { display: inline; color: var(--ink-3); }
 }
 </style>
 </head>
@@ -269,34 +254,14 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
         <button class="copy" aria-live="polite" type="button" data-copy="hero-cmd" aria-label="Copy the init command">Copy</button>
       </div>
     </div>
-    <p class="hero-links">Version 1.2.1 · Node 20 or later · No runtime dependencies · <a href="https://www.npmjs.com/package/@ng-nomads/declaudify" target="_blank" rel="noopener">Package on npm</a> · <a href="https://github.com/ng-nomads/declaudify" target="_blank" rel="noopener">Source on GitHub</a></p>
+    <p class="hero-links">Version 1.2.3 · Node 20 or later · No runtime dependencies · <a href="https://www.npmjs.com/package/@ng-nomads/declaudify" target="_blank" rel="noopener">Package on npm</a> · <a href="https://github.com/ng-nomads/declaudify" target="_blank" rel="noopener">Source on GitHub</a></p>
   </div>
 
   <section id="problem" aria-labelledby="problem-title">
     <div class="wrap">
       <h2 id="problem-title">The default AI look</h2>
-      <p class="intro">Without rules, AI agents give every site the same look. Users see it at once, and they stop trusting the product. declaudify stops these 14 tells.</p>
-      <div class="table-wrap">
-        <table class="tells">
-          <thead><tr><th scope="col">The tell</th><th scope="col">Before: the default of the agent</th><th scope="col">After: with declaudify</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Gradient text</th><td><span class="label">Before: </span>A headline with a color fade in the letters.</td><td><span class="label">After: </span>One solid text color. Size and weight make it stand out.</td></tr>
-            <tr><th scope="row">Purple gradients</th><td><span class="label">Before: </span>Purple and pink fades on the hero and buttons.</td><td><span class="label">After: </span>A flat surface and your brand color on the main action.</td></tr>
-            <tr><th scope="row">Default indigo</th><td><span class="label">Before: </span>The framework indigo as the brand color.</td><td><span class="label">After: </span>The brand color from your theme.</td></tr>
-            <tr><th scope="row">AI tool palette</th><td><span class="label">Before: </span>Cream pages with a clay orange accent.</td><td><span class="label">After: </span>The surface and brand tokens of your project.</td></tr>
-            <tr><th scope="row">Emoji icons</th><td><span class="label">Before: </span>Rockets and sparkles in headings and buttons.</td><td><span class="label">After: </span>The icon set of your project.</td></tr>
-            <tr><th scope="row">Glass blur</th><td><span class="label">Before: </span>Blurred see-through panels and color blobs.</td><td><span class="label">After: </span>Solid surfaces with a thin border.</td></tr>
-            <tr><th scope="row">Hover lift</th><td><span class="label">Before: </span>Every card moves up on hover.</td><td><span class="label">After: </span>A color change, only on items that do something.</td></tr>
-            <tr><th scope="row">Too many cards</th><td><span class="label">Before: </span>Every block in a rounded card with a shadow.</td><td><span class="label">After: </span>Sections, lists and tables. Cards only for items that you act on.</td></tr>
-            <tr><th scope="row">Left border accent</th><td><span class="label">Before: </span>A thick colored left border on each item.</td><td><span class="label">After: </span>A heading, an icon or a text label.</td></tr>
-            <tr><th scope="row">Fade in on scroll</th><td><span class="label">Before: </span>Sections that slide up when you scroll.</td><td><span class="label">After: </span>Content that shows at once.</td></tr>
-            <tr><th scope="row">Buzzwords</th><td><span class="label">Before: </span>Words that promise much and say nothing.</td><td><span class="label">After: </span>What the product does, for whom, in plain words.</td></tr>
-            <tr><th scope="row">Placeholder people</th><td><span class="label">Before: </span>Sample names, sample text and made-up stats.</td><td><span class="label">After: </span>Real content, or roles that are clearly samples.</td></tr>
-            <tr><th scope="row">Default font</th><td><span class="label">Before: </span>One default font with random sizes.</td><td><span class="label">After: </span>Your font and a type scale.</td></tr>
-            <tr><th scope="row">Hand-made controls</th><td><span class="label">Before: </span>Plain buttons and inputs with custom CSS.</td><td><span class="label">After: </span>The controls of your component library.</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="intro">Every AI agent has its own default look. With Claude Code, sites drift to cream and orange. With Codex, they drift to indigo and purple. Mistral Vibe has its own default too. declaudify tells each agent to use your design system, or the style that you choose, instead.</p>
+      <p class="after">It also keeps out the usual extras: emoji as icons, glass blur, cards everywhere and empty buzzwords. The <a href="https://github.com/ng-nomads/declaudify#check" target="_blank" rel="noopener">full list</a> is in the README.</p>
     </div>
   </section>
 

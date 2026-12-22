@@ -27,7 +27,7 @@ npx @ng-nomads/declaudify init --global --style material3   # optional: your def
 
 ## Why
 
-Not every site built with an AI agent should look like one. AI coding agents fall back on the same look: a cream or purple gradient page, emoji as icons, three feature cards, glass blur and words like "seamless". declaudify gives Claude Code, Codex and Mistral Vibe something better to follow:
+Not every site built with an AI agent should look like one. Each AI coding agent has its own default look: with Claude Code, sites drift to cream and orange; with Codex, to indigo and purple; Mistral Vibe has its own default too. declaudify gives Claude Code, Codex and Mistral Vibe something better to follow:
 
 1. **Your project's own design system:** its component library, theme, colors and fonts, found automatically.
 2. **Your default style**, used when a project has none: Angular Material 3, the ngnomads.dev look, or Tailwind.
