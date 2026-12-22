@@ -2,16 +2,17 @@ import { describeLibrary } from '../detect/describe-library.js';
 import type { ProjectFacts } from '../detect/project-types.js';
 import type { PresetName } from '../presets/presets.js';
 import type { StyleName } from '../presets/styles.js';
+import type { WritingName } from '../presets/writing.js';
 
 const NEW_PROJECT_SECTION = '## New project\nNew project: no code yet. Use the default style below.';
 const NO_DESIGN_SYSTEM_SECTION = '## No design system found\nUse the default style below.';
 const GLOBAL_SECTION = '## Global default\nGlobal default. In a project with its own design system, that wins.';
 
-/** Makes references/project.md: preset, style and (for a project) its design system. `project` is null for a global install. */
-export function makeProjectMarkdown(preset: PresetName, style: StyleName, project: ProjectFacts | null): string {
+/** Makes references/project.md: preset, style, writing standard and (for a project) its design system. `project` is null for a global install. */
+export function makeProjectMarkdown(preset: PresetName, style: StyleName, writing: WritingName, project: ProjectFacts | null): string {
   const sections = [
     '# This project',
-    `Preset: ${preset}\nStyle: ${style}`,
+    `Preset: ${preset}\nStyle: ${style}\nWriting: ${writing}`,
     project === null ? GLOBAL_SECTION : pickMainSection(project),
     project === null ? `Otherwise follow \`references/styles/${style}.md\`.` : makeStyleSentence(style),
     project === null ? '' : makeTokenSection(project),

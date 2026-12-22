@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { ProjectFacts } from '../detect/project-types.js';
 import type { PresetName } from '../presets/presets.js';
 import type { StyleName } from '../presets/styles.js';
+import type { WritingName } from '../presets/writing.js';
 import { findSkillSource } from './find-skill-source.js';
 import { makeProjectMarkdown } from './make-project-markdown.js';
 import { removeSkillFolder } from './remove-install.js';
@@ -14,6 +15,7 @@ export interface InstallOptions {
   agents: Agent[];
   preset: PresetName;
   style: StyleName;
+  writing: WritingName;
   project: ProjectFacts | null;
   skillSource?: string;
 }
@@ -21,7 +23,7 @@ export interface InstallOptions {
 /** Copies the skill into the folders of the chosen agents (replacing old copies), writes references/project.md, removes the other copies. Gives the folders. */
 export function installSkill(options: InstallOptions): string[] {
   const source = findSkillSource(options.skillSource);
-  const markdown = makeProjectMarkdown(options.preset, options.style, options.project);
+  const markdown = makeProjectMarkdown(options.preset, options.style, options.writing, options.project);
   const wanted = pickSkillFolders(options.scope, options.agents);
   for (const folder of listSkillFolders(options.scope)) if (!wanted.includes(folder)) removeSkillFolder(options.scope, folder);
   for (const folder of wanted) copySkill(source, folder, markdown);

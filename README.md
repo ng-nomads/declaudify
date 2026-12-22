@@ -33,7 +33,7 @@ That is all. The agent now reads the rules before it builds UI.
 | `.claude/skills/declaudify/` | The skill, for Claude Code. |
 | `.agents/skills/declaudify/` | The same skill, for Codex and Mistral Vibe. |
 | `references/project.md` (in each skill copy) | What declaudify found: component library, theme, tokens, fonts, style and preset. |
-| A block in `CLAUDE.md` and `AGENTS.md` | Six short lines that tell the agent to use the skill. |
+| A block in `CLAUDE.md` and `AGENTS.md` | Eight short lines that tell the agent to use the skill. |
 
 The block sits between `<!-- declaudify:start -->` and `<!-- declaudify:end -->`. declaudify changes only that block. It writes no dates or branch names, so a second run changes nothing unless your project changed.
 
@@ -60,6 +60,23 @@ A project with its own design system always wins over your global default.
 | `tailwind` | Tailwind CSS with neutral grays and one brand color, never the default indigo. |
 
 A new project with no code uses the style as it is. The agent does not build a component library or tokens first.
+
+## Writing standards
+
+`--writing` sets how the agent writes UI text and docs. This covers labels, buttons, errors, empty states, help text, alt text, README, JSDoc, CLI help and changelogs. Default: `ste`.
+
+| Standard | Use it for |
+| --- | --- |
+| `ste` (default) | ASD-STE100 Simplified Technical English: short sentences, one meaning for each word, active voice. |
+| `plain` | Plain language (ISO 24495-1): for readers who are not experts. |
+| `google` | Google developer documentation style: conversational, second person, present tense. |
+| `microsoft` | Microsoft Writing Style Guide: warm and crisp, short words, sentence-case headings. |
+
+The skill has one file for each standard in `references/writing/`. The agent reads the file before it writes text. The files are short summaries in our own words, not the official guides.
+
+## UX review
+
+The skill has `references/review.md`. After the agent builds a screen, it names the screen type (landing page, form, dashboard, settings) and counts sections, nav items, buttons and words. It gives the screen a score from 1 to 5 for each of four laws: Hick's Law, Miller's Law, progressive disclosure and visual hierarchy. The counts are signals, not hard limits: a dashboard can have one main action in each panel. The agent ranks the screens from the lowest score and fixes the top problems with a short list of approved patterns.
 
 ## Presets
 
@@ -128,6 +145,7 @@ It removes the skill copies and the blocks. It deletes `CLAUDE.md` or `AGENTS.md
 | --- | --- | --- |
 | `--dir <dir>` | all | The project folder. Default: the current folder. |
 | `--style <name>` | `init` | `material3`, `ngnomads` or `tailwind`. Default: the installed one, else `material3`. |
+| `--writing <name>`, `-w` | `init`, `prompt` | `ste`, `plain`, `google` or `microsoft`. Default: the installed one, else `ste`. |
 | `--preset <name>` | `init` | The product type. Default: the installed one, else `saas-app`. |
 | `--agents <list>` | `init` | `claude`, `codex`, `vibe`. Default: all. |
 | `--global` | `init`, `remove` | Your home folder, for all projects. |

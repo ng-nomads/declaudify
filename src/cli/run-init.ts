@@ -13,10 +13,10 @@ import { readAgents } from './read-agents.js';
 export function runInit(options: CliOptions, skillSource?: string): string {
   const scope = makeScope(options.dir, options.global === true, options.home);
   const agents = readAgents(options.agents);
-  const choice = choosePreset(scope, options.preset, options.style);
+  const choice = choosePreset(scope, options.preset, options.style, options.writing);
   const project = scope.isGlobal ? null : detectProject(scope.root);
-  const folders = installSkill({ scope, agents, preset: choice.preset, style: choice.style, project, skillSource });
-  const files = writeBlocks(scope, agents, makeBlock(project, choice.preset, choice.style));
+  const folders = installSkill({ scope, agents, preset: choice.preset, style: choice.style, writing: choice.writing, project, skillSource });
+  const files = writeBlocks(scope, agents, makeBlock(project, choice.preset, choice.style, choice.writing));
   return makeSummary(choice, project, [...folders.map((folder) => `${folder}/`), ...files]);
 }
 
@@ -26,6 +26,7 @@ function makeSummary(choice: PresetChoice, project: ProjectFacts | null, written
     project === null ? 'declaudify init --global' : 'declaudify init',
     `Preset: ${choice.preset}${hint}`,
     `Style: ${choice.style}`,
+    `Writing: ${choice.writing}`,
     `Design system: ${describeDesignSystem(project)}`,
     'Written:',
     ...written.map((path) => `  ${path}`),

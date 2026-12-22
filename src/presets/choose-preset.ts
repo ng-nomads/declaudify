@@ -3,21 +3,25 @@ import { join } from 'node:path';
 import { listSkillFolders, type InstallScope } from '../write/targets.js';
 import { DEFAULT_PRESET, isPreset, PRESET_NAMES, type PresetName } from './presets.js';
 import { DEFAULT_STYLE, isStyle, STYLE_NAMES, type StyleName } from './styles.js';
+import { DEFAULT_WRITING, isWriting, WRITING_NAMES, type WritingName } from './writing.js';
 
-/** The chosen preset and style, and whether init had to guess the preset. */
+/** The chosen preset, style and writing standard, and whether init had to guess the preset. */
 export interface PresetChoice {
   preset: PresetName;
   style: StyleName;
+  writing: WritingName;
   guessed: boolean;
 }
 
-/** Picks preset and style: the requested one, else the one in an installed project.md, else the default. */
-export function choosePreset(scope: InstallScope, requested?: string, requestedStyle?: string): PresetChoice {
+/** Picks preset, style and writing standard: the requested one, else the one in an installed project.md, else the default. */
+export function choosePreset(scope: InstallScope, requested?: string, requestedStyle?: string, requestedWriting?: string): PresetChoice {
   const installedPreset = readInstalledValue(scope, 'Preset');
   const installedStyle = readInstalledValue(scope, 'Style');
   const preset = requested ?? (installedPreset && isPreset(installedPreset) ? installedPreset : undefined);
+  const installedWriting = readInstalledValue(scope, 'Writing');
   const style = requestedStyle ?? (installedStyle && isStyle(installedStyle) ? installedStyle : undefined);
-  return { preset: checkPreset(preset ?? DEFAULT_PRESET), style: checkStyle(style ?? DEFAULT_STYLE), guessed: preset === undefined };
+  const writing = requestedWriting ?? (installedWriting && isWriting(installedWriting) ? installedWriting : undefined);
+  return { preset: checkPreset(preset ?? DEFAULT_PRESET), style: checkStyle(style ?? DEFAULT_STYLE), writing: checkWriting(writing ?? DEFAULT_WRITING), guessed: preset === undefined };
 }
 
 function checkPreset(name: string): PresetName {
@@ -27,6 +31,11 @@ function checkPreset(name: string): PresetName {
 
 function checkStyle(name: string): StyleName {
   if (!isStyle(name)) throw new Error(`Unknown style "${name}". Use ${STYLE_NAMES.join(', ')}.`);
+  return name;
+}
+
+function checkWriting(name: string): WritingName {
+  if (!isWriting(name)) throw new Error(`Unknown writing standard "${name}". Use ${WRITING_NAMES.join(', ')}.`);
   return name;
 }
 

@@ -24,7 +24,7 @@ describe('init', () => {
 
   it('is byte-identical on a second run, and keeps the preset', () => {
     const dir = copyFixture('material-app');
-    init(dir, '--preset', 'docs');
+    init(dir, '--preset', 'docs', '--writing', 'plain');
     const before = ['CLAUDE.md', 'AGENTS.md', '.claude/skills/declaudify/references/project.md'].map((file) => read(dir, file));
     const summary = init(dir);
     expect(summary).not.toContain('guessed');
@@ -75,11 +75,40 @@ describe('init', () => {
     expect(() => init(dir, '--style', 'bootstrap')).toThrow('Unknown style "bootstrap". Use material3, ngnomads, tailwind.');
   });
 
+  it('uses ste by default, keeps the writing standard and rejects an unknown one', () => {
+    const dir = copyFixture('plain-app');
+    init(dir);
+    expect(read(dir, 'CLAUDE.md')).toContain('- Writing: ste. Follow `references/writing/ste.md` of the skill for UI text and docs.');
+    init(dir, '--writing', 'google');
+    init(dir);
+    expect(read(dir, 'CLAUDE.md')).toContain('- Writing: google. Follow `references/writing/google.md`');
+    expect(read(dir, '.agents/skills/declaudify/references/project.md')).toContain('Writing: google');
+    expect(() => init(dir, '--writing', 'legal')).toThrow('Unknown writing standard "legal". Use ste, plain, google, microsoft.');
+  });
+
+  it('prints the writing standard, also for -w and prompt', () => {
+    const dir = copyFixture('plain-app');
+    expect(init(dir, '-w', 'plain')).toContain('Writing: plain');
+    expect(runPrompt(readCliOptions(['prompt', '--dir', dir, '--writing', 'microsoft']))).toContain('- Writing: microsoft.');
+  });
+
+  it('copies the writing folder of the real skill', () => {
+    const dir = copyFixture('plain-app');
+    runInit(readCliOptions(['init', '--dir', dir]));
+    expect(read(dir, 'CLAUDE.md')).toContain('review the screen with `references/review.md`');
+    expect(existsSync(join(dir, '.claude/skills/declaudify/references/review.md'))).toBe(true);
+    for (const name of ['ste', 'plain', 'google', 'microsoft']) {
+      expect(existsSync(join(dir, `.claude/skills/declaudify/references/writing/${name}.md`))).toBe(true);
+    }
+  });
+
   it('prints the prompt, lists presets and removes everything', () => {
     const dir = copyFixture('material-app');
     expect(runPrompt(readCliOptions(['prompt', '--dir', dir]))).toContain('Never:\n- gradient text');
     expect(runList()).toContain('tailwind');
-    expect(runList().split('\n')).toHaveLength(12);
+    expect(runList()).toContain('Writing standards (--writing');
+    expect(runList()).toContain('microsoft');
+    expect(runList().split('\n')).toHaveLength(18);
     init(dir);
     expect(runRemove(readCliOptions(['remove', '--dir', dir]))).toContain('CLAUDE.md');
     expect(['.claude', '.agents', 'CLAUDE.md', 'AGENTS.md'].some((path) => existsSync(join(dir, path)))).toBe(false);

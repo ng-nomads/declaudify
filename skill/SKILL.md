@@ -22,7 +22,8 @@ Do these steps in this order for every UI task.
 
 1. **Read `references/project.md`.** The install step wrote it. It names the
    component library, the Angular version, the style files, the tokens, the
-   `Style: <name>` line and an optional `Preset: <name>` line. If it says
+   `Style: <name>` line, a `Writing: <name>` line and an optional
+   `Preset: <name>` line. If it says
    "Global default", it applies to every project of this user.
 2. **Choose the look.**
    - If the project has its own design system or component library, use it.
@@ -35,14 +36,21 @@ Do these steps in this order for every UI task.
    the layout and UX patterns for the product type: `saas-app`, `marketing`,
    `shop`, `docs`, `forms` or `content`. If there is no preset line, choose
    the closest one.
-4. **Build.** Reuse the project's existing components first. Use
+4. **Read the writing standard.** Before you write UI text (labels,
+   buttons, errors, empty states, help text, alt text) or docs (README,
+   JSDoc, CLI help, changelogs), read `references/writing/<name>.md` for the
+   `Writing:` line (`ste`, `plain`, `google` or `microsoft`). Default: `ste`.
+5. **Build.** Reuse the project's existing components first. Use
    `references/components.md` for patterns and `references/angular.md` for
    library components.
-5. **Avoid the tells.** Read `references/tells.md`. Remove each tell from
+6. **Avoid the tells.** Read `references/tells.md`. Remove each tell from
    your change.
-6. **Run the checker.** Run `npx @ng-nomads/declaudify check`. Fix each
+7. **Run the checker.** Run `npx @ng-nomads/declaudify check`. Fix each
    finding. Run it again until it reports no findings.
-7. **Report.** Name the style or design system, and the components you used.
+8. **Review.** After you build or change a screen, review it with
+   `references/review.md` and fix the top problems.
+9. **Report.** Name the style or design system, the writing standard, and the
+   components you used.
 
 ## Decide in this order
 
@@ -61,6 +69,7 @@ When two sources disagree, the higher item wins.
 - Use the library or style component for each control. Do not hand-roll.
 - Use tokens for color, type, spacing and radius. No hex in components.
 - Give each screen its empty, loading, error and success states.
+- Write all UI text and docs to the standard in `references/writing/<name>.md`.
 - Write specific, true copy. Use the user's real content when you have it.
 - Meet WCAG 2.2 AA: 4.5:1 text contrast, visible focus, keyboard access,
   24 px minimum targets (48 px on touch layouts).

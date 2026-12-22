@@ -2,6 +2,7 @@ import { describeLibrary } from '../detect/describe-library.js';
 import type { ProjectFacts } from '../detect/project-types.js';
 import type { PresetName } from '../presets/presets.js';
 import type { StyleName } from '../presets/styles.js';
+import type { WritingName } from '../presets/writing.js';
 
 /** The tells that an agent must never build. */
 export const NEVER_LIST = [
@@ -16,13 +17,15 @@ export const NEVER_LIST = [
 ];
 
 /** Makes the text of the managed block (without the markers). Same facts give the same text. */
-export function makeBlock(project: ProjectFacts | null, preset: PresetName, style: StyleName): string {
+export function makeBlock(project: ProjectFacts | null, preset: PresetName, style: StyleName, writing: WritingName): string {
   return [
     '## UI and UX',
     'Do not make this app look like a default AI-built site. Before you build or change any UI, read the `declaudify` skill.',
     describeDesignSystem(project, style),
     `- Product type: ${preset}. Follow \`references/presets/${preset}.md\` of the skill.`,
+    `- Writing: ${writing}. Follow \`references/writing/${writing}.md\` of the skill for UI text and docs.`,
     `- Never: ${NEVER_LIST.join(', ')}.`,
+    '- After UI changes, review the screen with `references/review.md` and score it on the four UX laws.',
     '- After UI changes, run `npx @ng-nomads/declaudify check` and fix what it reports.',
   ].join('\n');
 }

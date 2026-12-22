@@ -9,6 +9,7 @@ const CLI_FLAGS = {
   dir: { type: 'string', short: 'd' },
   preset: { type: 'string', short: 'p' },
   style: { type: 'string', short: 's' },
+  writing: { type: 'string', short: 'w' },
   global: { type: 'boolean', short: 'g' },
   home: { type: 'string' },
   agents: { type: 'string', multiple: true },

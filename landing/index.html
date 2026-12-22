@@ -269,7 +269,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--i
         <button class="copy" aria-live="polite" type="button" data-copy="hero-cmd" aria-label="Copy the init command">Copy</button>
       </div>
     </div>
-    <p class="hero-links">Version 1.0.0 · Node 20 or later · No runtime dependencies · <a href="https://www.npmjs.com/package/@ng-nomads/declaudify" target="_blank" rel="noopener">Package on npm</a> · <a href="https://github.com/ng-nomads/declaudify" target="_blank" rel="noopener">Source on GitHub</a></p>
+    <p class="hero-links">Version 1.1.0 · Node 20 or later · No runtime dependencies · <a href="https://www.npmjs.com/package/@ng-nomads/declaudify" target="_blank" rel="noopener">Package on npm</a> · <a href="https://github.com/ng-nomads/declaudify" target="_blank" rel="noopener">Source on GitHub</a></p>
   </div>
 
   <section id="problem" aria-labelledby="problem-title">
@@ -388,6 +388,22 @@ Before you build or change any UI, read the `declaudify` skill.
           <li><code class="name">docs</code><p>Documentation, guides and reference pages.</p></li>
           <li><code class="name">forms</code><p>Long forms, wizards, applications and onboarding.</p></li>
           <li><code class="name">content</code><p>Blogs, news and long articles to read.</p></li>
+        </ul>
+      </div>
+
+      <div class="sub">
+        <h3>UX review</h3>
+        <p class="intro">After a screen is built, the agent scores it from 1 to 5 on four UX laws: Hick, Miller, progressive disclosure and visual hierarchy. It knows the screen type, so a dashboard can have one main action in each panel. It ranks the screens and fixes the lowest first.</p>
+      </div>
+
+      <div class="sub">
+        <h3>Writing standards</h3>
+        <p class="intro">A writing standard sets how the agent writes UI text and docs. Choose it with <code>--writing</code>. Default: <code>ste</code>.</p>
+        <ul class="rows tools">
+          <li><code class="name">ste</code><p>ASD-STE100 Simplified Technical English: short sentences, one meaning for each word, active voice.</p></li>
+          <li><code class="name">plain</code><p>Plain language (ISO 24495-1): for readers who are not experts.</p></li>
+          <li><code class="name">google</code><p>Google developer documentation style: conversational, second person, present tense.</p></li>
+          <li><code class="name">microsoft</code><p>Microsoft Writing Style Guide: warm and crisp, short words, sentence-case headings.</p></li>
         </ul>
       </div>
     </div>
