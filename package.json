@@ -16,7 +16,7 @@
     "agents-md",
     "lint"
   ],
-  "homepage": "https://github.com/ng-nomads/declaudify#readme",
+  "homepage": "https://declaudify.ngnomads.dev/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ng-nomads/declaudify.git"
