@@ -45,6 +45,7 @@
     "dist/**/*.d.ts",
     "skill",
     "skill-review",
+    "skill-ux",
     "README.md",
     "LICENSE"
   ],

@@ -1,5 +1,6 @@
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import type { OptionalSkill } from './optional/optional-skills.js';
 
 /** The agents that declaudify installs for. */
 export const AGENTS = ['claude', 'codex', 'vibe'] as const;
@@ -66,19 +67,19 @@ export function pickBlockFiles(scope: InstallScope, agents: Agent[]): string[] {
   return [...new Set(collect(scope, agents).map((target) => target.blockFile))];
 }
 
-/** The review skill folder that sits next to a declaudify skill folder. */
-export function reviewFolderOf(skillFolder: string): string {
-  return join(dirname(skillFolder), 'declaudify-review');
+/** The folder of an optional skill, next to a declaudify skill folder. */
+export function optionalFolderOf(skillFolder: string, skill: OptionalSkill): string {
+  return join(dirname(skillFolder), skill.folder);
 }
 
-/** Gives the review skill folders (absolute) that the agents need. */
-export function pickReviewFolders(scope: InstallScope, agents: Agent[]): string[] {
-  return pickSkillFolders(scope, agents).map(reviewFolderOf);
+/** Gives the folders (absolute) of an optional skill that the agents need. */
+export function pickOptionalFolders(scope: InstallScope, agents: Agent[], skill: OptionalSkill): string[] {
+  return pickSkillFolders(scope, agents).map((folder) => optionalFolderOf(folder, skill));
 }
 
-/** Gives the review skill folders of all agents. */
-export function listReviewFolders(scope: InstallScope): string[] {
-  return listSkillFolders(scope).map(reviewFolderOf);
+/** Gives the folders of an optional skill for all agents. */
+export function listOptionalFolders(scope: InstallScope, skill: OptionalSkill): string[] {
+  return pickOptionalFolders(scope, [...AGENTS], skill);
 }
 
 /** Gives the skill folders of all agents. */

@@ -20,6 +20,7 @@ npx @ng-nomads/declaudify init --global --style material3   # optional: your def
 - [What init writes](#what-init-writes) and [Global install](#global-install)
 - [Styles](#styles), [Writing standards](#writing-standards) and [Presets](#presets)
 - [UX review (optional)](#ux-review-optional)
+- [UX expert (optional)](#ux-expert-optional)
 - [Check](#check)
 - [Use it without the files](#use-it-without-the-files) and [Remove](#remove)
 - [Commands and options](#commands-and-options)
@@ -44,6 +45,7 @@ Then `declaudify check` finds what slipped through.
 | `references/project.md` (in each skill copy) | What declaudify found: component library, theme, tokens, fonts, style and preset. |
 | A block in `CLAUDE.md` and `AGENTS.md` | Short lines that tell the agent to use the skill. |
 | `.claude/skills/declaudify-review/` and `.agents/skills/declaudify-review/` | The optional UX review skill. Only with `--review`. |
+| `.claude/skills/declaudify-ux/` and `.agents/skills/declaudify-ux/` | The optional UX expert skill. Only with `--ux-expert`. |
 
 The block sits between `<!-- declaudify:start -->` and `<!-- declaudify:end -->`. declaudify changes only that block. It writes no dates or branch names, so a second run changes nothing unless your project changed.
 
@@ -130,6 +132,29 @@ Category       Score
   ...
 ```
 
+## UX expert (optional)
+
+The UX expert is a second optional skill, `declaudify-ux`. The review scores a screen. The UX expert changes the code: it removes UI slop and checks the result. It is off by default. Turn it on:
+
+```sh
+npx @ng-nomads/declaudify init --ux-expert                      # this project
+npx @ng-nomads/declaudify init --global --ux-expert             # all your projects
+npx @ng-nomads/declaudify init --ux-expert --review             # both optional skills
+```
+
+As with the review, `init` copies the skill next to `declaudify`, adds one line to the rules block and keeps the choice for the next run. `--no-ux-expert` removes it.
+
+The agent uses it when it builds or changes UI, and when you ask to "clean up the UI", "remove UI slop" or "make it look professional". It works in four steps:
+
+| Step | What the agent does |
+| --- | --- |
+| Audit | Goes through six areas on each screen: text, visual noise, layout, type and spacing, interactions, consistency. |
+| Plan | Sorts the problems by their effect on the user. Small fixes go ahead. A new screen structure gets three options, and the agent waits for your choice. |
+| Change | Fixes shared components first, then the pages, and removes the code that the removed elements leave behind. |
+| Verify | Looks at the rendered screens at 1440, 1280, 1024, 768 and 390 px, checks the loading, empty, error and disabled states, runs your tests and `declaudify check`. |
+
+The design system of your project still wins: the skill uses your components and tokens, and never adds a new library. It never removes a feature, hides essential information in a tooltip or makes accessibility worse. At the end it gives a report: the problems per page, what it removed, the old and new text, before and after screenshots and the open questions for you.
+
 ## Presets
 
 `--preset` adds UX patterns for the type of product. Default: `saas-app`.
@@ -213,6 +238,8 @@ It removes the skill copies and the blocks. It deletes `CLAUDE.md` or `AGENTS.md
 | `--agents <list>` | `init` | `claude`, `codex`, `vibe`. Default: all. |
 | `--review` | `init`, `prompt` | Install the optional UX review skill. Default: off, or the choice of the last run. |
 | `--no-review` | `init`, `prompt` | Turn the UX review skill off and remove its folders. |
+| `--ux-expert` | `init`, `prompt` | Install the optional UX expert skill. Default: off, or the choice of the last run. |
+| `--no-ux-expert` | `init`, `prompt` | Turn the UX expert skill off and remove its folders. |
 | `--min <score>` | `report` | Exit code 2 when the site score is below this (1 to 5). |
 | `--global`, `-g` | `init`, `remove` | Your home folder, for all projects. |
 | `--strict` | `check` | Exit code 1 on a warning. |

@@ -1,6 +1,7 @@
 /** Reads the command line. */
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
+import { OPTIONAL_SKILLS, type OptionalChoices, type OptionalSkill } from '../write/optional/optional-skills.js';
 
 export const COMMANDS = ['init', 'check', 'prompt', 'remove', 'list', 'report', 'help', 'version'] as const;
 export type CommandName = (typeof COMMANDS)[number];
@@ -18,6 +19,8 @@ const CLI_FLAGS = {
   json: { type: 'boolean' },
   review: { type: 'boolean' },
   'no-review': { type: 'boolean' },
+  'ux-expert': { type: 'boolean' },
+  'no-ux-expert': { type: 'boolean' },
   min: { type: 'string' },
   help: { type: 'boolean', short: 'h' },
   version: { type: 'boolean', short: 'v' },
@@ -31,14 +34,21 @@ export function readCliOptions(args: string[]) {
   if (!(COMMANDS as readonly string[]).includes(first)) throw new Error(`Unknown command "${word}". Run "declaudify help".`);
   if (first !== 'check' && first !== 'report' && paths.length > 0) throw new Error(`Unexpected argument "${paths[0]}".`);
   const command: CommandName = values.version ? 'version' : values.help ? 'help' : (first as CommandName);
-  if (values.review && values['no-review']) throw new Error('Use --review or --no-review, not both.');
+  checkOptionalFlags(values);
   if (first === 'report' && paths.length > 1) throw new Error(`Unexpected argument "${paths[1]}".`);
   return { ...values, command, paths };
 }
 
-/** Reads --review and --no-review: true, false, or undefined when neither is given. */
-export function readReviewFlag(options: { review?: boolean; 'no-review'?: boolean }): boolean | undefined {
-  return options.review ? true : options['no-review'] ? false : undefined;
+type OptionalFlag = OptionalSkill['flag'];
+type OptionalFlagValues = Partial<Record<OptionalFlag | `no-${OptionalFlag}`, boolean>>;
+
+function checkOptionalFlags(values: OptionalFlagValues): void {
+  for (const { flag } of OPTIONAL_SKILLS) if (values[flag] && values[`no-${flag}`]) throw new Error(`Use --${flag} or --no-${flag}, not both.`);
+}
+
+/** Reads the flags of the optional skills: true, false, or undefined when neither flag of a skill is given. */
+export function readOptionalFlags(values: OptionalFlagValues): OptionalChoices {
+  return Object.fromEntries(OPTIONAL_SKILLS.map(({ key, flag }) => [key, values[flag] ? true : values[`no-${flag}`] ? false : undefined]));
 }
 
 export type CliOptions = ReturnType<typeof readCliOptions>;

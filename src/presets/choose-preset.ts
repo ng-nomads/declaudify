@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { OPTIONAL_SKILLS, type OptionalChoices } from '../write/optional/optional-skills.js';
 import { listSkillFolders, type InstallScope } from '../write/targets.js';
 import { DEFAULT_PRESET, isPreset, PRESET_NAMES, type PresetName } from './presets.js';
 import { DEFAULT_STYLE, isStyle, STYLE_NAMES, type StyleName } from './styles.js';
@@ -39,9 +40,9 @@ function checkWriting(name: string): WritingName {
   return name;
 }
 
-/** Tells if the review skill is on: the requested choice, else the `Review:` line of an installed project.md, else off. */
-export function chooseReview(scope: InstallScope, requested?: boolean): boolean {
-  return requested ?? readInstalledValue(scope, 'Review') === 'on';
+/** Tells which optional skills are on: the requested choice, else its line (such as `Review:`) of an installed project.md, else off. */
+export function chooseOptionalSkills(scope: InstallScope, requested: OptionalChoices = {}): OptionalChoices {
+  return Object.fromEntries(OPTIONAL_SKILLS.map((skill) => [skill.key, requested[skill.key] ?? readInstalledValue(scope, skill.label) === 'on']));
 }
 
 /** Reads a line such as `Preset: docs` of an installed references/project.md. */
