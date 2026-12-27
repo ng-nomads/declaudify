@@ -20,9 +20,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Makes landing/.well-known/agent-skills, for "npx skills add declaudify.ngnomads.dev".
+      - run: node scripts/build-well-known.mjs
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: landing
+          # Without this, the artifact does not contain the .well-known folder.
+          include-hidden-files: true
 
   deploy:
     needs: build
