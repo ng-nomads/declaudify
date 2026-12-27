@@ -2,6 +2,8 @@
 
 A CLI that makes AI coding agents (Claude Code, Codex, Mistral Vibe) build Angular UI with your design system instead of the default AI look, and finds what slipped through.
 
+[![skills.sh](https://skills.sh/b/ng-nomads/declaudify)](https://skills.sh/ng-nomads/declaudify)
+
 Site: [declaudify.ngnomads.dev](https://declaudify.ngnomads.dev)
 
 ## Quick start
@@ -13,6 +15,34 @@ npx @ng-nomads/declaudify init --global --style material3   # optional: your def
 ```
 
 `init` writes the skill and a short rules block into the project. `check` prints one line for each finding, with file, line, rule and fix. Needs Node 20 or later. No runtime dependencies.
+
+## Install with the skills CLI
+
+You can also install the skills with the [skills CLI](https://skills.sh). Use one of these two commands:
+
+```sh
+npx skills add ng-nomads/declaudify          # from GitHub
+npx skills add declaudify.ngnomads.dev       # from the site
+```
+
+To install for one agent only, add `-a`:
+
+```sh
+npx skills add ng-nomads/declaudify -a claude-code
+```
+
+You get three skills: `declaudify`, `declaudify-review` and `declaudify-ux`. The CLI lets you choose.
+
+The skills CLI copies the skill folders only. It does not write `references/project.md`, `CLAUDE.md` or `AGENTS.md`. The first time that the agent uses the skill, it runs this command and reads the output:
+
+```sh
+npx @ng-nomads/declaudify detect
+```
+
+Which one to use:
+
+- Use `init` when you want the project file and the short rules block in `CLAUDE.md` and `AGENTS.md`. The agent then reads the rules before it builds UI.
+- Use `npx skills add` when you manage your skills with the skills CLI, or when you do not want declaudify to change your files.
 
 ## Contents
 
@@ -221,6 +251,7 @@ It removes the skill copies and the blocks. It deletes `CLAUDE.md` or `AGENTS.md
 | Command | What it does |
 | --- | --- |
 | `init` | Copy the skill into the project (or `--global`), write `references/project.md` and the rules block. |
+| `detect` | Print the text of `references/project.md`. It writes no file. |
 | `check [paths...]` | Check UI files (default: `src`) for tells of the default AI look. |
 | `report [file]` | Check `ux-review.json` (or `file`) and print the site score. Exit code 1: invalid. Exit code 2: below `--min`. |
 | `prompt` | Print the rules as plain text for `claude --append-system-prompt-file` or an API system prompt. |
@@ -232,14 +263,14 @@ It removes the skill copies and the blocks. It deletes `CLAUDE.md` or `AGENTS.md
 | Option | Commands | Meaning |
 | --- | --- | --- |
 | `--dir <dir>`, `-d` | all | The project folder. Default: the current folder. |
-| `--style <name>`, `-s` | `init`, `prompt` | `material3`, `ngnomads` or `tailwind`. Default: the installed one, else `material3`. |
-| `--writing <name>`, `-w` | `init`, `prompt` | `ste`, `plain`, `google` or `microsoft`. Default: the installed one, else `ste`. |
-| `--preset <name>`, `-p` | `init`, `prompt` | The product type. Default: the installed one, else `saas-app`. |
+| `--style <name>`, `-s` | `init`, `detect`, `prompt` | `material3`, `ngnomads` or `tailwind`. Default: the installed one, else `material3`. |
+| `--writing <name>`, `-w` | `init`, `detect`, `prompt` | `ste`, `plain`, `google` or `microsoft`. Default: the installed one, else `ste`. |
+| `--preset <name>`, `-p` | `init`, `detect`, `prompt` | The product type. Default: the installed one, else `saas-app`. |
 | `--agents <list>` | `init` | `claude`, `codex`, `vibe`. Default: all. |
-| `--review` | `init`, `prompt` | Install the optional UX review skill. Default: off, or the choice of the last run. |
-| `--no-review` | `init`, `prompt` | Turn the UX review skill off and remove its folders. |
-| `--ux-expert` | `init`, `prompt` | Install the optional UX expert skill. Default: off, or the choice of the last run. |
-| `--no-ux-expert` | `init`, `prompt` | Turn the UX expert skill off and remove its folders. |
+| `--review` | `init`, `detect`, `prompt` | Install the optional UX review skill. Default: off, or the choice of the last run. |
+| `--no-review` | `init`, `detect`, `prompt` | Turn the UX review skill off and remove its folders. |
+| `--ux-expert` | `init`, `detect`, `prompt` | Install the optional UX expert skill. Default: off, or the choice of the last run. |
+| `--no-ux-expert` | `init`, `detect`, `prompt` | Turn the UX expert skill off and remove its folders. |
 | `--min <score>` | `report` | Exit code 2 when the site score is below this (1 to 5). |
 | `--global`, `-g` | `init`, `remove` | Your home folder, for all projects. |
 | `--strict` | `check` | Exit code 1 on a warning. |
