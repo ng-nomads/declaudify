@@ -268,9 +268,9 @@ It removes the skill copies and the blocks. It deletes `CLAUDE.md` or `AGENTS.md
 | `--preset <name>`, `-p` | `init`, `detect`, `prompt` | The product type. Default: the installed one, else `saas-app`. |
 | `--agents <list>` | `init` | `claude`, `codex`, `vibe`. Default: all. |
 | `--review` | `init`, `detect`, `prompt` | Install the optional UX review skill. Default: off, or the choice of the last run. |
-| `--no-review` | `init`, `detect`, `prompt` | Turn the UX review skill off and remove its folders. |
+| `--no-review` | `init`, `prompt` | Turn the UX review skill off and remove its folders. |
 | `--ux-expert` | `init`, `detect`, `prompt` | Install the optional UX expert skill. Default: off, or the choice of the last run. |
-| `--no-ux-expert` | `init`, `detect`, `prompt` | Turn the UX expert skill off and remove its folders. |
+| `--no-ux-expert` | `init`, `prompt` | Turn the UX expert skill off and remove its folders. |
 | `--min <score>` | `report` | Exit code 2 when the site score is below this (1 to 5). |
 | `--global`, `-g` | `init`, `remove` | Your home folder, for all projects. |
 | `--strict` | `check` | Exit code 1 on a warning. |
