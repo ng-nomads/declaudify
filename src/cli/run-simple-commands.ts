@@ -5,8 +5,18 @@ import { STYLES } from '../presets/styles.js';
 import { WRITING } from '../presets/writing.js';
 import { makeScope } from '../write/targets.js';
 import { makeBlock, NEVER_LIST } from '../write/make-block.js';
+import { makeProjectMarkdown } from '../write/make-project-markdown.js';
 import { removeInstall } from '../write/remove-install.js';
 import { readOptionalFlags, type CliOptions } from './read-cli-options.js';
+
+/** Runs `declaudify detect`: the text of references/project.md. It writes no file. */
+export function runDetect(options: CliOptions): string {
+  const scope = makeScope(options.dir, options.global === true, options.home);
+  const { preset, style, writing } = choosePreset(scope, options.preset, options.style, options.writing);
+  const choices = chooseOptionalSkills(scope, readOptionalFlags(options));
+  const project = scope.isGlobal ? null : detectProject(scope.root);
+  return makeProjectMarkdown(preset, style, writing, choices, project).trimEnd();
+}
 
 /** Runs `declaudify prompt`: the block text (no markers), then the Never list. */
 export function runPrompt(options: CliOptions): string {

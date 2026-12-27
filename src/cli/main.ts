@@ -5,7 +5,7 @@ import { readCliOptions, readDeclaudifyVersion } from './read-cli-options.js';
 import { runCheckCommand } from './run-check-command.js';
 import { runInit } from './run-init.js';
 import { runReportCommand } from '../review/run-report-command.js';
-import { runList, runPrompt, runRemove } from './run-simple-commands.js';
+import { runDetect, runList, runPrompt, runRemove } from './run-simple-commands.js';
 
 function main(): string {
   const options = readCliOptions(process.argv.slice(2));
@@ -16,6 +16,8 @@ function main(): string {
       return readDeclaudifyVersion();
     case 'init':
       return runInit(options);
+    case 'detect':
+      return runDetect(options);
     case 'prompt':
       return runPrompt(options);
     case 'remove':

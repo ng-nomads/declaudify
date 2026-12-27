@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { OPTIONAL_SKILLS, type OptionalChoices, type OptionalSkill } from '../write/optional/optional-skills.js';
 
-export const COMMANDS = ['init', 'check', 'prompt', 'remove', 'list', 'report', 'help', 'version'] as const;
+export const COMMANDS = ['init', 'detect', 'check', 'prompt', 'remove', 'list', 'report', 'help', 'version'] as const;
 export type CommandName = (typeof COMMANDS)[number];
 
 const CLI_FLAGS = {

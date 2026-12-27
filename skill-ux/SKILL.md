@@ -16,6 +16,8 @@ without it, remove it.
 
 1. Read `references/project.md` of the `declaudify` skill. The design system,
    the component library and the chosen style named there win over this skill.
+   If the file is not there (for example, you installed with `npx skills add`),
+   run `npx @ng-nomads/declaudify detect` and use its output.
 2. Find the shared components, layouts and tokens of the project. Use them.
    Do not add a new design system, a new library or a new dependency.
 3. Find the main task of each screen and who does it.

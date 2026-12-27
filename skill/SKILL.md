@@ -20,11 +20,13 @@ Do not build a component library or a token system first. Use what exists.
 
 Do these steps in this order for every UI task.
 
-1. **Read `references/project.md`.** The install step wrote it. It names the
+1. **Read `references/project.md`.** The install step writes it. It names the
    component library, the Angular version, the style files, the tokens, the
    `Style: <name>` line, a `Writing: <name>` line and an optional
    `Preset: <name>` line. If it says
    "Global default", it applies to every project of this user.
+   If the file is not there (for example, you installed with `npx skills add`),
+   run `npx @ng-nomads/declaudify detect` and use its output.
 2. **Choose the look.**
    - If the project has its own design system or component library, use it.
      It wins over everything in this skill.
