@@ -187,6 +187,13 @@ h3 { font-size: 18px; line-height: 1.4; font-weight: 500; margin: 0 0 6px; }
 .sub h3 { font-size: 22px; margin: 0 0 8px; }
 .sub .intro { margin-bottom: 24px; }
 
+/* Flow: numbered steps of an optional skill. */
+.flow { list-style: none; margin: 0; padding: 0; position: relative; }
+.flow li { display: flex; gap: 14px; align-items: flex-start; padding-bottom: 20px; position: relative; }
+.flow li:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 34px; bottom: 2px; width: 1.5px; background: var(--line-2); }
+.flow strong { display: block; font-weight: 500; }
+.flow p { margin: 2px 0 0; color: var(--ink-2); font-size: 16px; }
+
 /* Footer */
 footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--ink-3); font-size: 15px; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
@@ -356,14 +363,59 @@ Before you build or change any UI, read the `declaudify` skill.
         </ul>
       </div>
 
-      <div class="sub">
+      <div class="sub" id="ux-review">
         <h3>UX review (optional)</h3>
-        <p class="intro">An optional skill. Install it with <code>init --review</code>. After a screen is built, the agent scores the 30 laws of UX from 1 to 5, in five categories, and writes a JSON report (<code>ux-review.json</code>) with a score for each law, each category and the site, with what is violated and what to improve. <code>declaudify report</code> checks the report and its scores, and <code>--min 3.5</code> fails a CI job when the site score is too low. It knows the screen type, so a dashboard can have one main action in each panel. It ranks the screens and fixes the lowest first.</p>
+        <p class="intro">Scores each screen against the 30 laws of UX, so you know what to fix first.</p>
+        <div class="two">
+          <ol class="flow">
+            <li><span class="num">1</span><div><strong>Build</strong><p>The agent builds or changes a screen.</p></div></li>
+            <li><span class="num">2</span><div><strong>Score</strong><p>It scores 30 UX laws from 1 to 5.</p></div></li>
+            <li><span class="num">3</span><div><strong>Report</strong><p>It writes <code>ux-review.json</code>: what is wrong and how to fix it.</p></div></li>
+            <li><span class="num">4</span><div><strong>Gate</strong><p>In CI, <code>--min</code> fails the job when the score is too low.</p></div></li>
+          </ol>
+          <div>
+            <div class="code">
+              <div class="code-head"><span>Install</span><button class="copy" type="button" data-copy="rv-1" aria-label="Copy the install command">Copy</button></div>
+<pre tabindex="0"><code id="rv-1">npx @ng-nomads/declaudify init --review</code></pre>
+            </div>
+            <div class="code">
+              <div class="code-head"><span>Check the report (sample output)</span><button class="copy" type="button" data-copy="rv-2" aria-label="Copy the report command">Copy</button></div>
+<pre tabindex="0"><code><span id="rv-2">npx @ng-nomads/declaudify report --min 3.5</span>
+
+Site score: <span class="w">3.32</span>
+  choices       3.40
+  memory        3.29
+  layout        <span class="w">3.00</span>
+  expectations  3.40
+  interaction   3.50
+<span class="c"># exit code 2: below 3.5</span></code></pre>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="sub">
+      <div class="sub" id="ux-expert">
         <h3>UX expert (optional)</h3>
-        <p class="intro">A second optional skill. Install it with <code>init --ux-expert</code>. The review scores a screen; the UX expert changes the code. It removes text that users do not need, decoration, nested cards and badges without meaning, fixes the layout, type, spacing and interactions with your own components, and looks at the rendered screens at five widths before it says that it is done. A new screen structure gets three options first, and you choose.</p>
+        <p class="intro">The review scores a screen. The UX expert fixes the code.</p>
+        <div class="two">
+          <ol class="flow">
+            <li><span class="num">1</span><div><strong>Audit</strong><p>Finds text users do not need, decoration and nested cards.</p></div></li>
+            <li><span class="num">2</span><div><strong>Plan</strong><p>Small fixes go ahead. A new layout gets three options, and you choose.</p></div></li>
+            <li><span class="num">3</span><div><strong>Change</strong><p>Uses your own components and tokens.</p></div></li>
+            <li><span class="num">4</span><div><strong>Verify</strong><p>Looks at the screen at five widths, then reports.</p></div></li>
+          </ol>
+          <div>
+            <div class="code">
+              <div class="code-head"><span>Install</span><button class="copy" type="button" data-copy="ux-1" aria-label="Copy the install command">Copy</button></div>
+<pre tabindex="0"><code id="ux-1">npx @ng-nomads/declaudify init --ux-expert</code></pre>
+            </div>
+            <div class="code">
+              <div class="code-head"><span>Then ask your agent</span><button class="copy" type="button" data-copy="ux-2" aria-label="Copy the sample prompt">Copy</button></div>
+<pre tabindex="0"><code id="ux-2">Clean up the UI of the settings page</code></pre>
+            </div>
+            <p class="after">Both skills together: <code>init --review --ux-expert</code>.</p>
+          </div>
+        </div>
       </div>
 
       <div class="sub">
